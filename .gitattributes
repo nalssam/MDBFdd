@@ -1,0 +1,7 @@
+# keep every file byte for byte (CRLF and LF are mixed on purpose)
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.onnx binary

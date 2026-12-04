@@ -1,0 +1,10 @@
+# 몽당분필 뚝딱 backend - runtime dependencies (Python 3.13, Windows x64).
+# Versions are the ones the backend was built and tested with; only patch updates are allowed.
+onnxruntime~=1.32.0         # background removal + upscaling on CPU (no torch at runtime)
+numpy~=2.5.5
+pillow~=13.0.0
+pillow-heif~=1.8.1          # HEIC / HEIF photos from iPhones
+opencv-python-headless~=5.1.0   # YuNet face detector (cv2.FaceDetectorYN), resizing, blurring
+pymupdf>=2.1,<2.2           # PDF compress / merge / render, images -> PDF  (AGPL-3.0 or commercial)
+pywin32>=312,<313           # COM automation of 한글 and MS Office, job objects
+psutil~=7.2.2               # which processes did we start; free memory check

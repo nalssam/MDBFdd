@@ -1,0 +1,17 @@
+# build output and caches
+dist/
+__pycache__/
+*.pyc
+node_modules/
+desktop.ini
+# secrets
+*.pem
+*.key
+*.p8
+# original art (kept private); the logo is needed by tools/prep_assets.py
+assets/source/*
+!assets/source/logo-main.png
+# old screenshots: third-party photos or unused
+docs/real-outputs.jpg
+docs/real-flow.jpg
+docs/characters-3d-vs-2d.png

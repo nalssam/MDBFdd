@@ -1,0 +1,216 @@
+/* The chooser: one or two rows of little spirits above the logo, one per thing that can be
+   done (or a block of text chips, see "chips" below). Sizes and places come from the state
+   (see chooser.js); a zone is 84 x 128 with the label pill at its bottom, everything inside a
+   zone is anchored to that bottom edge. */
+:root {
+  --ink: #2b3140;
+  --muted: #6b7385;
+  --card: #ffffff;
+  --zw: 84px; --zh: 128px; --pad: 8px; --caph: 28px;
+  --feet: 40px;                 /* zone bottom -> a spirit's feet; keep in step with FEET in chooser.js */
+}
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { font-family: 'Malgun Gothic', '맑은 고딕', 'Segoe UI', sans-serif; color: var(--ink); user-select: none; -webkit-user-select: none; cursor: default; }
+/* test backdrops (?bg=white|dark|check) */
+body.bg-white { background: #ffffff; }
+body.bg-dark { background: linear-gradient(135deg, #131829 0%, #2a2140 55%, #0f2b36 100%); }
+body.bg-check { background: #fff conic-gradient(#c9ced8 25%, transparent 0 50%, #c9ced8 0 75%, transparent 0) 0 0 / 20px 20px; }
+
+#root { position: absolute; left: 0; top: 0; width: 352px; height: 164px; }
+#root.off { visibility: hidden; }
+#root.frame { outline: 1px dashed #ff3db4; outline-offset: -1px; }
+#under, #zones, #fx { position: absolute; inset: 0; }
+#under { z-index: 1; pointer-events: none; }
+#zones { z-index: 3; }
+#cap { z-index: 4; }
+#fx { z-index: 5; pointer-events: none; }
+
+/* each helper's colours: accent fills the pill, glow is the halo, body/edge draw the blob */
+[data-actor="mongi"] { --accent: #8a919b; --on: #ffffff; --name: #6c737e; --glow: #ffffff; --body: #f7f7f5; --edge: #8b9098; }
+[data-actor="dangi"] { --accent: #ee6a90; --on: #ffffff; --name: #dd4d78; --glow: #f69ab3; --body: #f590ac; --edge: #dc5f85; }
+[data-actor="buni"]  { --accent: #49a6e2; --on: #ffffff; --name: #2c8ccd; --glow: #8fd0f8; --body: #9bd3f9; --edge: #4a9fd8; }
+[data-actor="pili"]  { --accent: #ffd23c; --on: #4b3700; --name: #b07f00; --glow: #ffd84a; --body: #fdeeb4; --edge: #e9b800; }
+/* 필이 on the spring, 당이 with the brush, all four with the painting */
+[data-actor="rope"]   { --accent: #f2a81d; --on: #3f2c00; --name: #b97700; --glow: #ffd98a; --body: #fbeeb9; --edge: #d99a14; }
+[data-actor="pencil"] { --accent: #d9487a; --on: #ffffff; --name: #c63a6b; --glow: #f69ab3; --body: #f590ac; --edge: #c94a75; }
+[data-actor="grad"]   { --accent: #4c9a5a; --on: #ffffff; --name: #3d8449; --glow: #a8e0a0; --body: #dff2da; --edge: #4c9a5a; }
+
+/* ---- caption ------------------------------------------------------------------------- */
+#cap {
+  position: absolute; left: 50%; top: calc((var(--caph) - 22px) / 2); transform: translateX(-50%);
+  box-sizing: border-box; height: 22px; max-width: calc(100% - 12px); display: flex; align-items: center;
+  padding: 0 11px; border-radius: 11px; background: var(--card);
+  box-shadow: 0 2px 8px rgba(30, 40, 70, 0.24), 0 0 0 1px rgba(40, 50, 80, 0.09);
+  font-size: 12px; font-weight: 700; line-height: 22px; white-space: nowrap;
+}
+#cap.x { padding-right: 2px; }
+#cap[hidden] { display: none; }
+#capText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#capX {
+  position: relative; flex: none; width: 18px; height: 18px; margin-left: 5px; padding: 0; border: 0; border-radius: 50%; background: none;
+  color: #9aa2b1; font: inherit; font-size: 15px; font-weight: 400; line-height: 17px; cursor: pointer;
+}
+#capX::before { content: ''; position: absolute; inset: -5px -6px -5px -5px; }   /* small to look at, easy to hit */
+#capX:hover { background: #eef1f6; color: var(--ink); }
+#capX[hidden] { display: none; }
+
+/* ---- a zone: what lies under the spirit ... ------------------------------------------- */
+/* (left and top are set by chooser.js: rows of up to four, a short last row in the middle) */
+.uz, .zone { position: absolute; left: var(--pad); top: var(--caph); width: var(--zw); height: var(--zh); box-sizing: border-box; }
+/* the halo in the character's colour lies on the plate and follows the spirit up and down (moved from chooser.js) */
+.glow {
+  position: absolute; left: 50%; bottom: calc(var(--feet) - 12px); width: 100px; height: 100px; margin-left: -50px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 62%, transparent) 0%, color-mix(in srgb, var(--glow) 34%, transparent) 38%, transparent 70%);
+  opacity: 0.75; will-change: transform; transition: opacity 0.2s;
+}
+/* a light plate so the white and the yellow spirit read on a white window and on dark wallpaper alike */
+.plate {
+  position: absolute; left: 4px; right: 4px; top: 3px; bottom: calc(var(--feet) - 5px); border-radius: 24px;
+  background: radial-gradient(120% 90% at 50% 36%, #fcfdff 0%, #e9eef5 60%, #dbe3ee 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(60, 75, 105, 0.12), 0 4px 12px rgba(24, 34, 64, 0.26);
+  opacity: 0.95; transition: transform 0.16s, box-shadow 0.16s, opacity 0.2s;
+}
+.uz.rec .plate { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 2px #ffd23c, 0 4px 14px rgba(24, 34, 64, 0.26); }
+.uz.hot .plate { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 2.5px var(--accent), 0 8px 18px rgba(24, 34, 64, 0.32); opacity: 1; }
+.uz.hot .glow { opacity: 0.95; }
+.uz.disabled .plate { background: #e4e8ee; box-shadow: 0 0 0 1px rgba(60, 75, 105, 0.14); }
+.uz.disabled .glow { opacity: 0; }
+
+/* ---- ... and what is above it: the hit area, the label pill, the fallback blob ---------- */
+.zone { cursor: default; }
+#root.mode-ask .zone:not(.disabled) { cursor: pointer; }
+.pill {
+  position: absolute; left: 3px; right: 3px; bottom: 0; height: 32px; box-sizing: border-box; padding: 2px 3px 3px;
+  border-radius: 12px; background: var(--card); color: var(--ink); text-align: center;
+  box-shadow: 0 2px 7px rgba(24, 34, 64, 0.24), 0 0 0 1px rgba(40, 50, 80, 0.09);
+  transition: transform 0.16s, background-color 0.14s, color 0.14s, box-shadow 0.16s;
+}
+.pill .who { height: 13px; display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 10px; line-height: 13px; font-weight: 700; }
+.pill .name { color: var(--name); transition: color 0.14s; }
+.pill .rec { padding: 0 4px; border-radius: 6px; background: #ffd84a; color: #5a4300; font-size: 9px; line-height: 12px; letter-spacing: -0.2px; }
+.pill .rec[hidden] { display: none; }
+.pill .what { height: 14px; font-size: 11.5px; line-height: 14px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* shadows stay short: the window ends 8 px below the pills */
+.zone.hot .pill { transform: translateY(-2px); background: var(--accent); color: var(--on); box-shadow: 0 3px 8px rgba(24, 34, 64, 0.3); }
+.zone.hot .pill .name { color: var(--on); }
+/* greyed with solid colours (not see-through), so it looks the same on any wallpaper */
+.zone.disabled .pill { background: #e9ecf1; color: #8a92a1; box-shadow: 0 0 0 1px rgba(40, 50, 80, 0.1); }
+.zone.disabled .pill .name { color: #9aa1ae; }
+
+/* a disabled choice: the spirit behind a frosted veil that says why */
+.veil {
+  position: absolute; left: 4px; right: 4px; top: 3px; bottom: calc(var(--feet) - 5px); border-radius: 24px; box-sizing: border-box;
+  display: none; place-items: center; padding: 0 6px; background: rgba(228, 232, 238, 0.76);
+  font-size: 10.5px; line-height: 1.35; font-weight: 700; letter-spacing: -0.3px; color: #4d5769; text-align: center;
+  word-break: keep-all; text-wrap: balance; text-shadow: 0 0 3px #eef1f5, 0 0 3px #eef1f5, 0 0 5px #eef1f5;
+}
+.zone.disabled .veil { display: grid; }
+
+/* a picture that cannot be loaded: a chalk-ish blob stands in for the spirit */
+.blob {
+  display: none;
+  position: absolute; left: 50%; bottom: calc(var(--feet) + 10px); width: 38px; height: 50px; box-sizing: border-box;
+  background: var(--body); border: 2px solid var(--edge); border-radius: 13px 13px 11px 11px;
+  transform: translateX(-50%); transition: scale 0.16s;
+  animation: blobbob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.7s);
+}
+.blob::before, .blob::after { content: ''; position: absolute; top: 42%; width: 4px; height: 5px; border-radius: 50%; background: #3a4150; }
+.blob::before { left: 27%; }
+.blob::after { right: 27%; }
+.blob i { position: absolute; left: 50%; top: 58%; width: 8px; height: 4px; margin-left: -6px; border: 2px solid #3a4150; border-top: 0; border-radius: 0 0 8px 8px; }
+.blob u { display: none; }
+[data-actor="dangi"] .blob, [data-actor="pencil"] .blob { width: 34px; height: 62px; border-radius: 16px 16px 10px 10px; }
+[data-actor="buni"] .blob { width: 42px; height: 48px; border-radius: 8px 16px 11px 11px; }
+[data-actor="pili"] .blob, [data-actor="rope"] .blob { width: 50px; height: 40px; border-radius: 19px 19px 16px 16px; }
+[data-actor="grad"] .blob { width: 60px; height: 42px; border-radius: 12px; }
+.zone.nopic .blob { display: block; }
+.zone.nopic .pic { display: none; }
+.zone.hot .blob { scale: 1.1; }
+.zone.disabled .blob { animation: none; filter: grayscale(0.8); opacity: 0.55; }
+@keyframes blobbob { 0%, 100% { transform: translate(-50%, 4px); } 50% { transform: translate(-50%, -5px); } }
+
+/* the helper's picture floats in the plate. Each look uses its own property (translate =
+   floating, scale = under the mouse, rotate = hello and joy), so they add up. The middle of
+   the picture sits BAND (42 px) above the feet line, the middle of the plate; the box it may
+   fill keeps the slim crayons tall and the wide ones (필이 with its card, 분이 with the
+   magnifier, the group with its painting) inside the plate. */
+.pic {
+  position: absolute; left: 50%; bottom: calc(var(--feet) + 42px); max-width: 72px; max-height: 80px;
+  transform: translate(-50%, 50%); transform-origin: 50% 50%; pointer-events: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 1px 2px rgba(24, 34, 64, 0.2)); transition: scale 0.16s, filter 0.2s, opacity 0.2s;
+  /* the floating comes first in every list below and keeps its timing, so it never restarts */
+  --bob: picbob 2.6s ease-in-out calc(var(--i) * -0.7s) infinite;
+  animation: var(--bob), picin 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 40ms) backwards;
+}
+.uz .glow { animation: picbob 2.6s ease-in-out calc(var(--i) * -0.7s) infinite; }
+@keyframes picbob { 0%, 100% { translate: 0 4px; } 50% { translate: 0 -5px; } }
+@keyframes picin { from { scale: 0.2; opacity: 0; } }
+@keyframes pichello { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: -8deg; } 40%, 80% { rotate: 8deg; } }
+@keyframes piccheer { 0% { rotate: 0deg; scale: 1; } 25% { rotate: -9deg; scale: 1.2; } 50% { rotate: 8deg; scale: 1.22; } 75% { rotate: -4deg; scale: 1.12; } 100% { rotate: 0deg; scale: 1.09; } }
+/* the recommended friend says hello once */
+#root.mode-ask .zone.rec .pic { animation: var(--bob), picin 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 40ms) backwards, pichello 1.3s ease-in-out 0.5s 1; }
+.zone.hot .pic { scale: 1.09; animation: var(--bob), pichello 1.2s ease-in-out infinite; }
+.zone.picked .pic, .zone.cheer .pic { scale: 1.09; animation: var(--bob), piccheer 0.7s ease-out 1; }
+.zone.disabled .pic { animation: none; filter: grayscale(0.85); opacity: 0.55; }
+.uz.disabled .glow { animation: none; }
+
+/* ---- chips: the answers of a question that is not about who does it ("4×3 · 12조각") ------
+   Text buttons in rows of three, in the colours of the helper whose job it is. The
+   recommended one wears the gold ring and the star; a "warn" one (an awkward shape) is
+   greyed with solid colours but can be picked like the others. */
+.uz.chipu { display: none; }
+.zone.chipz { width: var(--cw); height: var(--ch); cursor: pointer; }
+.chipz .face {
+  position: absolute; left: 3px; right: 3px; top: 3px; bottom: 3px; box-sizing: border-box; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--card); color: var(--ink); text-align: center; white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(24, 34, 64, 0.24), 0 0 0 1px rgba(40, 50, 80, 0.09);
+  transition: transform 0.16s, background-color 0.14s, color 0.14s, box-shadow 0.16s;
+}
+.chipz .gl { font-size: 12.5px; line-height: 16px; font-weight: 700; letter-spacing: -0.3px; }
+.chipz .gn { height: 12px; font-size: 9.5px; line-height: 12px; font-weight: 700; letter-spacing: -0.3px; color: var(--muted); transition: color 0.14s; }
+.chipz .gn:empty { display: none; }
+.chipz .star {
+  position: absolute; right: 3px; top: -7px; z-index: 2; padding: 0 4px; border-radius: 6px; background: #ffd84a; color: #5a4300;
+  font-size: 9px; line-height: 12px; font-weight: 700; letter-spacing: -0.2px; box-shadow: 0 1px 2px rgba(24, 34, 64, 0.2);
+}
+.chipz .star[hidden] { display: none; }
+.chipz.rec .face { box-shadow: 0 2px 7px rgba(24, 34, 64, 0.24), 0 0 0 2px #ffd23c; }
+.chipz.warn .face { background: #e9ecf1; color: #7b8494; box-shadow: 0 0 0 1px rgba(40, 50, 80, 0.1); }
+.chipz.warn .gn { color: #8a92a1; }
+.chipz.hot .face { transform: translateY(-2px); background: var(--accent); color: var(--on); box-shadow: 0 3px 8px rgba(24, 34, 64, 0.3); }
+.chipz.hot .gn { color: var(--on); }
+.chipz.fresh .face { animation: popin 0.22s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: calc(var(--i) * 18ms); }
+#root.picked .chipz:not(.picked)::after { content: none; }
+#root.picked .chipz:not(.picked) .face { background: #e9ecf1; color: #8a92a1; box-shadow: 0 0 0 1px rgba(40, 50, 80, 0.1); }
+#root.picked .chipz:not(.picked) .gn { color: #9aa1ae; }
+#root.picked .chipz:not(.picked) .star { opacity: 0.55; }
+.chipz.picked .face { background: var(--accent); color: var(--on); transform: translateY(-2px); animation: thump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); box-shadow: 0 0 0 2px var(--accent), 0 0 10px 1px var(--glow); }
+.chipz.picked .gn { color: var(--on); }
+
+/* ---- arriving, and being picked --------------------------------------------------------- */
+.uz.fresh .plate, .zone.fresh .pill { animation: popin 0.22s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: calc(var(--i) * 30ms); }
+@keyframes popin { from { opacity: 0.35; transform: translateY(6px) scale(0.9); } }
+
+/* the others step back (solid greys again, so nothing turns muddy on a dark wallpaper) */
+#root.picked .zone:not(.picked) .pill { background: #e9ecf1; color: #8a92a1; box-shadow: 0 0 0 1px rgba(40, 50, 80, 0.1); }
+#root.picked .zone:not(.picked) .pill .name { color: #9aa1ae; }
+#root.picked .zone:not(.picked) .pill .rec { opacity: 0.55; }
+#root.picked .uz:not(.picked) .plate { box-shadow: 0 0 0 1px rgba(60, 75, 105, 0.14); }
+#root.picked .uz:not(.picked) .glow { opacity: 0.15; }
+#root.picked .zone:not(.picked)::after {
+  content: ''; position: absolute; left: 4px; right: 4px; top: 3px; bottom: calc(var(--feet) - 5px); border-radius: 24px; background: rgba(228, 232, 238, 0.6);
+}
+.uz.picked .plate { transform: translateY(-3px) scale(1.03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 3px var(--accent), 0 0 12px 2px var(--glow); opacity: 1; }
+.uz.picked .glow { opacity: 1; }
+.zone.picked .pill { background: var(--accent); color: var(--on); transform: translateY(-2px); animation: thump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.zone.picked .pill .name { color: var(--on); }
+@keyframes thump { 0% { transform: scale(1); } 35% { transform: scale(1.12, 0.9); } 100% { transform: translateY(-2px) scale(1); } }
+
+/* ---- sparkles (same as the stage) ------------------------------------------------------- */
+.spark { position: absolute; width: 0; height: 0; pointer-events: none; }
+.spark::before, .spark::after {
+  content: ''; position: absolute; left: 50%; top: 50%; background: var(--c, #ffd84a); border-radius: 2px;
+  width: var(--s, 12px); height: calc(var(--s, 12px) * 0.26); transform: translate(-50%, -50%);
+}
+.spark::after { transform: translate(-50%, -50%) rotate(90deg); }
