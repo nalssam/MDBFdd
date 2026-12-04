@@ -1,5 +1,5 @@
 {
   "_about": "자동 업데이트 설정. feed = 새 버전을 올려 두는 곳의 https 주소(그 아래에 latest.json, latest.json.sig, 압축 파일). 비어 있으면 자동 업데이트는 꺼져 있습니다. publicKey = tools/release_key.js 가 채웁니다(손으로 고치지 마세요). README.md '자동 업데이트'를 보세요.",
-  "feed": "",
-  "publicKey": "PLACEHOLDER - run: node tools/release_key.js"
+  "feed": "https://github.com/nalssam/MDBFdd/releases/latest/download",
+  "publicKey": "MCowBQYDK2VwAyEALzt8Skayj2b5NLwu/nWYWjKdidJcTfS0zlgMPENCPzw="
 }
