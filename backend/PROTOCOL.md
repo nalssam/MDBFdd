@@ -6,12 +6,17 @@ Electron 앱(`app/`)이 파이썬 워커 하나를 띄워 놓고 JSON Lines로 �
 ## 실행
 
 ```
-%LOCALAPPDATA%\mdbf-ttukttak\venv\Scripts\python.exe -X utf8 -u backend\worker.py
+%LOCALAPPDATA%\mdbf-ttukttak\pyrt\python.exe -s -X utf8 -u backend\worker.py
 ```
+
+(0.3.2부터: python.org의 공식 윈도우용 Python을 `pyrt`에 풀어 그 `python.exe`를 바로 쓴다. 0.3.1까지 쓰던
+`venv\Scripts\python.exe`는 `pyrt`가 없을 때만 쓴다. `pyrt`의 Python은 환경 변수 `PYTHON*`를 보지 않으므로
+인코딩은 `-X utf8`로 준다. 사용자 계정의 라이브러리 폴더(`%APPDATA%\Python\Python313\site-packages`)는
+`python313._pth`만으로는 꺼지지 않으므로 늘 `-s`를 붙여 켠다.)
 
 - stdin: 요청 (한 줄에 JSON 하나, UTF-8)
 - stdout: 응답·이벤트 (한 줄에 JSON 하나, UTF-8). **stdout에는 JSON 말고 아무것도 쓰지 않는다.** 로그는 stderr.
-- 시작하면 `{"event":"ready","version":"0.3.1"}` 한 줄을 보낸다.
+- 시작하면 `{"event":"ready","version":"0.3.2"}` 한 줄을 보낸다.
 - `plan`, `ping`은 `run`이 도는 중에도 답한다. `run`은 한 번에 하나씩 순서대로 처리한다.
   (예외: PDF를 다시 쓰는 동안 — 용량 줄이기, 큰 PDF 모으기 — 은 그 호출이 끝난 뒤에 답한다.
   큰 스캔 문서면 몇 초 걸린다.)

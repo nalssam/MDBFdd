@@ -1,7 +1,7 @@
 {
   "name": "mdbf-ttukttak",
   "productName": "몽당분필 뚝딱",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "바탕화면에 떠 있는 몽당분필 로고에 파일을 떨구면 뚝딱 처리해 주는 선생님용 도우미",
   "main": "app/main.js",
   "private": true,

@@ -1,6 +1,6 @@
 """몽당분필 뚝딱 - local processing backend (images, PDF, HWP, Office)."""
 
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 
 import os as _os
 

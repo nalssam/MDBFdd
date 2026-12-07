@@ -13,7 +13,7 @@ const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, shell, cli
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
-const { createBackend, LOCAL } = require('./backend');
+const { createBackend, LOCAL, removeOldRuntime } = require('./backend');
 const { createUpdater } = require('./updater');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -1269,6 +1269,13 @@ if (!app.requestSingleInstanceLock()) {
     });
     updater.start();
     if (stageReady) updater.appReady();
+    // What 0.3.1 ran on (venv, python): removed once the worker is up on the new runtime and no
+    // update is in the air (see backend.js). Not at once: an update just applied is first confirmed.
+    setTimeout(() => {
+      backend.start()
+        .then(() => removeOldRuntime({ root: ROOT, updatesDir: path.join(USERDATA, 'updates'), log: logEvent }))
+        .catch(() => {});
+    }, Number(process.env.MDBF_TIDY_MS) || 3 * 60 * 1000);
     const displaysChanged = () => {
       if (!pet) return;
       const b = pet.getBounds();

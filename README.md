@@ -2,6 +2,12 @@
 
 바탕화면에 떠 있는 몽당분필(MDBF) 로고에 파일을 떨구면 결과 파일을 옆으로 뚝딱 뱉어 주는 선생님용 도우미입니다. 사진은 **무엇을 할지 작은 친구들 가운데 골라서** 시키고, 여러 파일은 PDF 하나로, 한글 파일은 각각 PDF로 바로 만들어 줍니다. 사진·문서 처리는 모두 이 PC 안에서만 합니다(학생 사진이 밖으로 나가지 않습니다).
 
+## 내려받기
+
+- **설치 파일 (보통 PC)**: [최신 버전 받으러 가기](https://github.com/nalssam/MDBFdd/releases/latest) → `mdbf-ttukttak-0.3.2.zip`
+- **인터넷 없이 설치하는 파일 (업무망·인터넷이 막힌 PC)**: [mdbf-ttukttak-0.3.2-offline.zip 바로 받기](https://github.com/nalssam/MDBFdd/releases/latest/download/mdbf-ttukttak-0.3.2-offline.zip) (약 790MB). 인터넷이 되는 PC에서 받아 USB로 옮긴 뒤, 압축을 풀고 `설치.bat`을 실행합니다.
+- 설치 방법과 사용법 영상: https://youtu.be/r8qUW4KvRb0
+
 **0.3.0에서 달라진 것**
 
 - **용량 줄이기**: 사진·PDF·한글·파워포인트·워드·엑셀을 메신저와 공문 첨부 한도인 **10MB 아래로** 줄입니다.
@@ -10,6 +16,7 @@
 - **친구 이름을 바로잡았습니다.** 붉은색 친구가 **당이**, 파란색 친구가 **분이**입니다(0.2.0까지는 둘이 바뀌어 있었습니다). 하는 일은 그대로입니다. 파란 친구가 해상도 키우기, 붉은 친구가 얼굴 블러를 합니다.
 - 한글 용량 줄이기는 이제 줄인 한글 파일 하나만 만듭니다(0.2.0은 PDF도 함께 만들었습니다).
 - **0.3.1**: 도안과 협동화의 선을 다시 다듬었습니다. 아래쪽 가장자리의 윤곽, 색이 비슷한 경계, 눈·코를 살리고, 빗금처럼 꼬불꼬불한 선과 부스러기는 지웁니다. 단체 사진의 얼굴은 간단하게, 협동화 지도와 조각은 한 장 도안과 같은 선으로 그립니다. 색 경계가 두 줄로 겹치지 않게 하고, 다시 그린 눈에는 눈 윤곽 안에 칠한 눈동자를 넣으며, 사진 배경의 나무·줄무늬·바닥 선은 지웁니다. 흰 종이에 작게 그린 가는 선 그림도 빈 종이가 되지 않습니다.
+- **0.3.2**: 설치가 안 되던 PC를 위해 설치 방법만 고쳤습니다(기능은 그대로). 파이썬을 python.org의 서명된 공식 파일로 바꿨고, 인터넷이 막힌 PC를 위한 **오프라인 설치 파일**이 생겼습니다. 아래 "설치가 안 되는 PC"를 보세요.
 
 ![친구들 원화](assets/characters-source.webp)
 
@@ -112,24 +119,43 @@
 
 배포 묶음 `몽당분필뚝딱-<버전>.zip`의 압축을 풀고 `설치.bat`을 실행합니다. 64비트 윈도우 10/11과 인터넷만 있으면 되고(Node.js·파이썬을 미리 깔 필요 없음, 관리자 권한 불필요), 필요한 것 약 800MB를 각 공식 배포처에서 내려받아 `%LOCALAPPDATA%\mdbf-ttukttak`에 설치합니다(설치 후 약 1.4GB). 바탕화면과 시작 메뉴에 `몽당분필 뚝딱` 바로가기가 생기고, `제거.bat`이나 윈도우 설정의 설치된 앱에서 지울 수 있습니다. 이미 설치된 PC에서 새 버전의 `설치.bat`을 실행하면 프로그램만 바뀝니다(설정과 내려받은 모델은 그대로. 0.2.0에서 올리면 컬러링 도안·협동화용 모델 179MB 하나만 더 받습니다).
 
-배포 묶음에는 0.3.0부터 도안 선 따기 모델(17MB)이 함께 들어갑니다. 그래서 0.2.0의 약 19MB보다 커집니다(압축 전 약 41.2MB, 압축한 zip은 약 35MB).
+배포 묶음에는 0.3.0부터 도안 선 따기 모델(17MB)이 함께 들어갑니다. 그래서 0.2.0의 약 19MB보다 커집니다(압축 전 약 41.2MB, 압축한 zip은 약 35MB). 0.3.2부터는 Python 압축 파일(11MB)이 `bundled` 폴더에 함께 들어가 zip이 약 46MB입니다.
+
+#### 설치가 안 되는 PC (0.3.2)
+
+0.3.1까지 두 가지 제보가 있었습니다.
+
+- **인터넷이 막힌 PC** (`Electron 내려받기에 실패했습니다 (curl 28)` 등): 학교·교육청 업무망처럼 GitHub·PyPI를 걸러 내는 곳에서는 설치에 필요한 파일을 받지 못합니다. 이런 PC에는 **오프라인 설치 파일** `몽당분필뚝딱-<버전>-오프라인.zip`(같은 파일의 영문 이름 `mdbf-ttukttak-<버전>-offline.zip`)을 씁니다. 인터넷이 되는 PC에서 받아 USB로 옮긴 뒤 압축을 풀고 `설치.bat`을 실행하면, 묶음 안의 `offline` 폴더에서 모든 것을 가져오고 인터넷은 쓰지 않습니다(검증값은 똑같이 확인합니다). 내려받기가 실패하면 설치 화면이 이 방법과 파일 이름 둘(영문 이름 먼저)을 알려 줍니다.
+- **python.org가 막힌 인터넷**: Python 압축 파일(11MB, python.org의 공식 파일 그대로, 검증값은 `install.ps1`에 적힌 것)은 모든 배포 묶음의 `bundled` 폴더에 함께 들어 있어서 설치 스크립트가 내려받지 않습니다. 0.3.1은 Python을 GitHub에서 받았으므로, 0.3.1이 설치됐던 PC라면 새로 받아야 하는 곳은 그때와 같습니다(GitHub의 묶음 zip, PyPI의 라이브러리). **자동 업데이트(0.3.1 → 0.3.2)는 PyPI에서 라이브러리 약 180MB를 새로 받습니다.** 그때 PyPI가 막혀 있으면 0.3.1로 되돌아가고, 두 번 실패하면 0.3.1 앱은 0.3.2를 다시 시도하지 않습니다(0.3.1의 동작이라 바꿀 수 없고, 화면에 알림도 없습니다). 그런 PC는 오프라인 설치 파일로 직접 덮어 설치해야 합니다.
+- **"액세스가 거부되었습니다"로 막는 PC**: 백신·실행 차단 프로그램은 애플리케이션 제어(오류 4551)가 아니라 액세스 거부(오류 5)로 막기도 합니다. 설치 스크립트는 이때 몇 번 다시 해 본 뒤(백신이 검사 중일 수 있으므로) 막힌 파일과 "전산 담당자에게 문의"를 알려 주고, 멈춘 까닭을 `install-check.log`에 적습니다. 화면 엔진(electron.exe)과 uv.exe가 시작조차 안 되면 2·3단계에서 바로 멈춥니다.
+- **보안 프로그램이 라이브러리 파일을 치운 PC**: 이미 설치된 처리 엔진이 점검에서 떨어지면(예: `cv2.pyd`가 사라짐) 설치 스크립트가 처리 엔진을 한 번 새로 짓습니다(라이브러리를 다시 받습니다). 그래도 안 되면 까닭에 맞는 안내를 보여 줍니다(Visual C++ 런타임 안내는 `DLL load failed`일 때만).
+- **보안 정책이 막는 PC** (`애플리케이션 제어 정책에서 이 파일을 차단했습니다 (os error 4551)`): 윈도우의 스마트 앱 컨트롤이나 기관의 애플리케이션 제어(WDAC)가 켜진 PC는 서명 없는 실행 파일을 막습니다. 0.3.1은 uv가 받아 온 서명 없는 Python과, 설치할 때 PC마다 새로 만들어지는 서명 없는 실행 파일(`venv\Scripts\python.exe`)을 썼습니다. 0.3.2는 **python.org의 공식 윈도우용 Python**(python.exe·pythonw.exe·python313.dll·`*.pyd` 모두 Python Software Foundation 서명)을 `%LOCALAPPDATA%\mdbf-ttukttak\pyrt`에 풀어 그 `python.exe`를 바로 씁니다. 라이브러리가 만드는 실행용 exe(`Scripts\*.exe`)는 설치 끝에 지웁니다. 그래도 막히면 설치 화면이 막힌 파일 이름과 함께 "전산 담당자에게 문의"하라고 알려 줍니다(인터넷 문제로 잘못 안내하지 않습니다).
+- **남아 있는 한계**: 파이썬 라이브러리에 딸린 `.pyd`·`.dll`(numpy, OpenCV, PyMuPDF, pywin32, Pillow 등)은 만든 곳에서 서명하지 않고 배포하는 것이 대부분입니다(시험 설치에서 exe·dll·pyd 146개 가운데 108개가 서명 없음: 라이브러리 102개, Electron 6개). 화면 엔진의 `electron.exe`도 공식 배포 파일에 서명이 없습니다(uv.exe와 Python은 서명되어 있습니다). 정책이 아주 엄한 PC에서는 이 파일들이 막혀 설치나 일부 기능이 실패할 수 있습니다. 그때는 설치 화면이 막힌 파일을 알려 줍니다(Electron은 설치 2단계에서 바로 확인합니다). **스마트 앱 컨트롤이 켜진 PC에서는 시험하지 못했습니다**(개발 PC는 꺼져 있습니다). 0.3.2가 제보된 PC에서 실제로 설치되는지는 그 PC에서 확인해야 합니다.
+- 설치가 끝나면 `%LOCALAPPDATA%\mdbf-ttukttak\install-check.log`에 설치 폴더의 exe·dll·pyd 가운데 서명 없는 파일의 수와 이름 몇 개, 스마트 앱 컨트롤 상태를 적어 둡니다(프로그램 파일 이름만). 제보를 받을 때 이 파일을 함께 받으면 원인을 좁힐 수 있습니다.
 
 배포 묶음은 소스 폴더에서 이렇게 만듭니다(`dist/`에 생깁니다).
 
 ```powershell
 python tools\make_release.py            # 묶음 만들기
+python tools\make_release.py --offline  # 묶음 + 오프라인 설치 파일(-오프라인.zip, 영문 이름 사본, .sha256). 인터넷 필요, 서명 키는 필요 없음
 python tools\make_release.py --check    # 묶음은 만들지 않고 점검만(버전 네 곳, 라이브러리 목록, 들어 있어야 할 파일, 모델 크기)
 python tools\make_release.py --lock     # backend\requirements.txt 를 바꾼 뒤에만: 라이브러리 목록(requirements.lock)을 새로 만듦(인터넷 필요)
 ```
+
+`--offline`은 설치 스크립트가 내려받을 것을 모두 미리 받아 묶음의 `offline` 폴더에 넣습니다: Electron·uv 압축 파일(`install.ps1`에 적힌 주소와 검증값. Python 압축 파일은 모든 묶음의 `bundled` 폴더에 이미 들어 있어 되풀이하지 않습니다), `requirements.lock`의 라이브러리마다 Python 3.13·64비트 윈도우용 파일 하나(`offline\wheels`, 검증값은 lock에 적힌 것), 큰 모델 둘(`offline\models`, 검증값은 `models.py`의 것). 받은 파일은 `%TEMP%\mdbf-ttukttak-build\offline-cache`에 남겨 다음에 다시 씁니다(`--offline-cache <폴더>`로 바꿀 수 있음). 검증값이 다른 파일은 넣지 않고 멈춥니다. 다시 나눠 주는 것의 라이선스 글도 함께 넣습니다(`offline\models\*.LICENSE.txt`, `offline\licenses\uv.LICENSE-*.txt`. Electron·Python 압축 파일과 라이브러리 파일에는 각자의 라이선스 글이 들어 있습니다). 무엇이 들어가는지는 `THIRD-PARTY-NOTICES.md`의 "오프라인 설치 파일에 함께 들어 있는 것"에 적혀 있습니다.
+
+보통 묶음(`--offline` 없이)도 0.3.2부터 Python 압축 파일(11MB)을 `bundled` 폴더에 넣으므로, 처음 만들 때 한 번 python.org에서 받아 같은 보관 폴더에 둡니다(`--check`는 인터넷을 쓰지 않습니다). 묶음 안의 `program\installer\*.ps1`은 맨 위의 것과 같이 BOM을 붙여 넣습니다. **소스 폴더의 `installer\*.ps1`은 BOM이 없어서 Windows PowerShell 5.1로 바로 실행할 수 없습니다**(한글을 ANSI로 읽어 구문 오류가 납니다). 설치는 늘 `make_release.py`가 만든 묶음의 `설치.bat`으로 합니다.
 
 버전을 올릴 때는 네 곳을 함께 바꿉니다(하나라도 다르면 `make_release.py`가 멈춥니다).
 
 | 파일 | 줄 | 지금 |
 |---|---|---|
-| `package.json` | 4번째 줄 | `"version": "0.3.1",` |
-| `installer\install.ps1` | 25번째 줄 | `$APP_VERSION = '0.3.1'` |
-| `backend\ttukttak\__init__.py` | 3번째 줄 | `VERSION = "0.3.1"` |
-| `backend\PROTOCOL.md` | 14번째 줄 | `` {"event":"ready","version":"0.3.1"} `` (설명서의 예시 줄) |
+| `package.json` | 4번째 줄 | `"version": "0.3.2",` |
+| `installer\install.ps1` | 32번째 줄 | `$APP_VERSION = '0.3.2'` |
+| `backend\ttukttak\__init__.py` | 3번째 줄 | `VERSION = "0.3.2"` |
+| `backend\PROTOCOL.md` | 19번째 줄 | `` {"event":"ready","version":"0.3.2"} `` (설명서의 예시 줄) |
+
+`installer\읽어보세요.txt`의 첫 줄과 오프라인 설치 파일 이름(`몽당분필뚝딱-0.3.2-오프라인.zip`)도 함께 고칩니다(이 둘은 `make_release.py`가 검사하지 않습니다).
 
 파이썬 라이브러리는 `backend\requirements.lock`에 적힌 판만, 파일마다 적힌 검증값(sha256)이 맞을 때만 설치됩니다(설치와 자동 업데이트 모두). 이 목록은 `requirements.txt`에서 `python tools\make_release.py --lock`으로 만들고, 만들 때의 `requirements.txt` 검증값을 기억합니다. 목록이 없거나, 검증값 없는 줄이 있거나, 그 뒤에 `requirements.txt`를 고쳤으면 `make_release.py`(묶음 만들기와 `--check` 모두)가 멈춥니다. `--lock`은 그때 PyPI에 있는 가장 새 판(허용 범위 안)을 고르므로, 새로 만든 목록으로 한 번 설치해 시험한 뒤 배포합니다.
 
@@ -169,19 +195,19 @@ python tools\make_release.py --lock     # backend\requirements.txt 를 바꾼 �
 
 **새 버전을 낼 때마다**
 
-1. 버전 네 곳을 올립니다(위 표: `package.json` 4번째 줄, `installer\install.ps1` 25번째 줄, `backend\ttukttak\__init__.py` 3번째 줄, `backend\PROTOCOL.md` 14번째 줄). `backend\requirements.txt`를 고쳤다면 `python tools\make_release.py --lock`도 실행합니다.
+1. 버전 네 곳을 올립니다(위 표: `package.json` 4번째 줄, `installer\install.ps1` 32번째 줄, `backend\ttukttak\__init__.py` 3번째 줄, `backend\PROTOCOL.md` 19번째 줄). `backend\requirements.txt`를 고쳤다면 `python tools\make_release.py --lock`도 실행합니다.
 2. 점검합니다. `check passed`가 나와야 합니다.
    ```powershell
    python tools\make_release.py --check
    ```
 3. USB를 꽂고 PowerShell 창에서 묶음과 업데이트 목록을 만듭니다. 비밀번호를 묻습니다.
    ```powershell
-   python tools\make_release.py --key E:\mdbf\release-key.pem --notes "새로 바뀐 점 한 줄"     # [--min-from 0.3.1] [--page https://...]
+   python tools\make_release.py --offline --key E:\mdbf\release-key.pem --notes "새로 바뀐 점 한 줄"     # [--min-from 0.3.1] [--page https://...]
    ```
-   `dist\`에 `몽당분필뚝딱-<버전>.zip`과 함께 올릴 파일 세 개가 생깁니다: `latest.json`, `latest.json.sig`, `mdbf-ttukttak-<버전>.zip`.
+   `dist\`에 `몽당분필뚝딱-<버전>.zip`과 함께 올릴 파일 세 개가 생깁니다: `latest.json`, `latest.json.sig`, `mdbf-ttukttak-<버전>.zip`. `--offline`을 붙이면 오프라인 설치 파일 `mdbf-ttukttak-<버전>-offline.zip`(약 790MB, 한글 이름 `몽당분필뚝딱-<버전>-오프라인.zip`과 같은 파일)도 생깁니다.
 4. GitHub 저장소의 **Releases → Draft a new release**에서
    - 태그: `v<버전>` (예: `v0.3.2`), 제목: 아무거나(예: `0.3.2`)
-   - 첨부 파일: `dist\`의 세 파일을 끌어다 놓습니다. 이름을 바꾸지 않습니다.
+   - 첨부 파일: `dist\`의 세 파일을 끌어다 놓습니다. 이름을 바꾸지 않습니다. 오프라인 설치 파일(`mdbf-ttukttak-<버전>-offline.zip`)도 같은 릴리스에 올립니다(자동 업데이트는 이 파일을 쓰지 않습니다. 인터넷이 막힌 PC에 손으로 설치할 때 씁니다). 릴리스 설명에 "인터넷이 막힌 PC는 offline 파일을 받으세요"라고 적어 둡니다.
    - **Set as a pre-release는 끄고, Set as the latest release는 켠 채로 Publish release**를 누릅니다. 임시 저장(draft)·사전 배포(pre-release)·예전 릴리스에 올린 파일은 설치된 앱이 보지 못합니다(`/releases/latest/`는 가장 최근의 정식 릴리스만 가리킵니다).
 5. 확인합니다.
    - 브라우저에서 `https://github.com/<계정>/<저장소>/releases/latest/download/latest.json`을 열어 `"version"`이 새 버전인지 봅니다.
@@ -199,6 +225,8 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 
 한 번만 실행하면 됩니다. 실행 환경은 같은 `%LOCALAPPDATA%\mdbf-ttukttak`에 설치되고, 바탕화면 바로가기는 이 소스 폴더를 가리킵니다. 그 뒤로는 바로가기나 `뚝딱 실행.bat`으로 켭니다.
+
+처리 엔진의 파이썬은 이 순서로 찾습니다: 환경 변수 `MDBF_PYTHON` → `%LOCALAPPDATA%\mdbf-ttukttak\pyrt\python.exe`(0.3.2부터 설치 스크립트가 만드는 것) → `%LOCALAPPDATA%\mdbf-ttukttak\venv\Scripts\python.exe`(`setup.ps1`이 만드는 개발용 venv, 0.3.1까지의 설치). 같은 PC에 배포 묶음을 설치해 `pyrt`가 있으면 개발 실행도 그것을 씁니다. 배포 묶음을 직접 설치하면(자동 업데이트 포함) 0.3.1까지의 설치가 만든 `venv`와 `python` 폴더는 지워집니다. `setup.ps1`이 만든 개발용 venv(`pyvenv.cfg`의 `home`이 설치 폴더 밖의 파이썬을 가리키는 것)와 다른 곳을 가리키는 연결 폴더는 지우지 않습니다. 어느 쪽이든 `pyrt`가 있으면 앱은 `pyrt`를 씁니다. 처리 엔진은 `python.exe -s`로 켭니다(사용자 계정에 따로 깔린 파이썬 라이브러리 `%APPDATA%\Python\...`를 보지 않게).
 
 **한글 자동화 보안 모듈**: 한글 문서 기능은 한컴오피스 한글을 보이지 않게 띄워서 씁니다. 한글의 "오토메이션 보안 승인 모듈"이 등록되어 있지 않은 PC에서는 한글 → PDF, 한글 용량 줄이기만 동작하지 않고(오류 카드로 알려 줍니다), `setup.ps1`이 설치 끝에 이를 알려 줍니다. 모듈은 한컴 개발자 사이트에서 받아 `HKCU\Software\HNC\HwpAutomation\Modules`에 등록합니다. 한글 자동화 도구를 이미 쓰는 PC에는 보통 등록되어 있습니다. (HWPX 용량 줄이기는 한글을 쓸 수 없을 때 파일 안의 그림을 직접 줄이는 길로 넘어갑니다.)
 
@@ -246,6 +274,7 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 - 같은 파일 묶음 29가지를 골라 둔 일(없음, 일곱 가지, 엉뚱한 값)과 설정을 바꿔 가며 두 엔진에 넣어 551번 비교했습니다. 사진 내용을 봐야 하는 부분(추천)과 가짜 옛 오피스 파일을 뺀 532번이 글자 하나까지 같았습니다. 나머지 19번은 모의 엔진이 파일 이름만 보는 데서 오는 차이입니다.
 
 **배포 묶음(설치 파일) 확인**
+- **0.3.2 묶음과 오프라인 설치 파일은 따로 떼어 둔 시험 폴더(한글과 빈칸이 든 경로)에서만 설치해 봤습니다.** 인터넷으로 새로 설치(32초, python.org 접속을 막아 둔 채로: 파이썬은 묶음 안에 들어 있어 python.org에 가지 않음), 오프라인 설치 파일로 인터넷을 막아 둔 채 새로 설치(23초, 내려받기 없음, 모델 둘 제자리), 0.3.1 위에 덮어 설치(옛 `venv`·`python` 폴더 삭제, 개발용 venv와 연결 폴더는 그대로 둠), 0.3.1의 업데이트 스크립트로 0.3.2로 자동 업데이트(python.org를 막아 둔 채로, 새 버전이 켜진 뒤 옛 폴더 삭제)와 내려받기가 모두 막혔을 때 0.3.1로 되돌리기, 라이브러리 파일 하나를 지운 뒤 다시 설치하면 처리 엔진을 새로 짓는 것, 제거까지 확인했습니다. 설치된 처리 엔진으로 컬러링 도안·누끼 따기·PDF로 모으기·PDF → 이미지를 실제로 돌렸습니다(오프라인 설치는 인터넷을 막은 채로). 내려받기 실패 안내와 "실행이 거부됨" 안내(실행 권한을 뺀 폴더)는 실제로 띄워 봤고, 보안 정책 차단 안내는 윈도우 오류(4551, 1260, 5)를 흉내 내어 판별 부분만 시험했습니다.
 - **0.3.0 묶음(파일 109개)은 따로 떼어 둔 시험 폴더에서만 설치해 봤습니다.** 빈 폴더에 새로 설치(약 765MB 내려받음, 설치 후 약 1.3GB), 0.2.0 위에 덮어 설치(설정 유지, 새 모델 179MB만 받음), 제거까지 확인했습니다. 빠른 회선에서는 1분 안에 끝났고, 느린 회선에서 걸리는 시간은 재지 못했습니다. 바탕화면 바로가기와 "설치된 앱" 등록은 시험 폴더에서는 건너뛰므로 실제 PC에서 확인이 필요합니다.
 - 0.2.0 묶음의 압축을 풀어, 한글 이름이 들어간 빈 폴더를 설치 위치로 삼아 처음부터 설치(필요한 것을 모두 새로 내려받음, 빠른 회선에서 26초)
 - 그렇게 설치된 프로그램으로 실제 처리 6가지(사진 한 장 → 고르기 → 누끼, 사진 5장 모으기, 블러해 둔 폴더, 같은 PDF 두 번, 한글 4개, 한글 폴더 다시 놓기)
@@ -271,6 +300,7 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 - 컬러링 도안·협동화용 모델(IS-Net)을 처음 쓸 때 실제로 내려받는 과정(시험에서는 미리 넣어 두었습니다)
 - 선택 창이 로고 옆(왼쪽·오른쪽)에 뜨는 경우(위아래 어디에도 자리가 없는 낮은 화면)
 - 결과 카드를 다른 프로그램으로 끌어내기, 캡처 그림 Ctrl+V
+- **스마트 앱 컨트롤·애플리케이션 제어(WDAC)가 켜진 PC에서의 설치와 실행**(0.3.2에서 고친 까닭이지만 그런 PC가 없어 시험하지 못했습니다), 실제 학교 업무망에서 오프라인 설치 파일로 설치하기
 - 실제 다른 PC에서의 설치(0.2.0을 이 PC의 빈 폴더에 새로 설치하는 것까지만 확인). 특히 Visual C++ 런타임이 없는 PC, GitHub·PyPI 접속이 막힌 학교망, 느린 PC, 한글·오피스가 없는 PC
 - `설치.bat`을 두 번 눌러 실행했을 때의 윈도우 보안 경고 화면, 실제 바탕화면·시작 메뉴 바로가기와 "설치된 앱" 등록(시험에서는 다른 폴더에 만들게 하고 확인)
 - 실제 아이폰 HEIC 사진(만들어 낸 HEIC로만 시험)

@@ -11,12 +11,58 @@ const readline = require('readline');
 const ROOT = path.resolve(__dirname, '..');
 const LOCAL = path.join(process.env.LOCALAPPDATA || path.join(require('os').homedir(), 'AppData', 'Local'), 'mdbf-ttukttak');
 
+// The worker's Python. Since 0.3.2: <LOCAL>\pyrt\python.exe, the python.org build itself (signed
+// by the Python Software Foundation), started directly. Up to 0.3.1 it was a venv whose
+// Scripts\python.exe is a small unsigned launcher written at install time; PCs with application
+// control (Smart App Control, WDAC) refuse to run that. The venv is still used when it is all
+// there is (an update on its way, a development PC set up with setup.ps1).
+const NEW_PYTHON = path.join(LOCAL, 'pyrt', 'python.exe');
+const OLD_PYTHON = path.join(LOCAL, 'venv', 'Scripts', 'python.exe');
 function findPython() {
-  const candidates = [
-    process.env.MDBF_PYTHON,
-    path.join(LOCAL, 'venv', 'Scripts', 'python.exe'),
-  ].filter(Boolean);
+  const candidates = [process.env.MDBF_PYTHON, NEW_PYTHON, OLD_PYTHON].filter(Boolean);
   return candidates.find((p) => fs.existsSync(p)) || null;
+}
+
+// What 0.3.1 ran on (<LOCAL>\venv and the Python uv had fetched into <LOCAL>\python) is of no use
+// once the new runtime is there. The installer removes both on a hand-made install; after an
+// automatic update it must not (a new version that does not come up is rolled back to the old
+// program, which needs the venv), so the app does it later: only when it is the installed copy,
+// runs on the new runtime, and no update is in the air (updates\pending.json gone, the update
+// script not at work, its last result not a failure). Only these two folders, only inside LOCAL.
+function removeOldRuntime({ root, updatesDir, log } = {}) {
+  try {
+    const installed = path.resolve(root || ROOT).toLowerCase() === path.join(LOCAL, 'program').toLowerCase()
+      && process.execPath.toLowerCase().startsWith(LOCAL.toLowerCase() + path.sep);
+    if (!installed || process.env.MDBF_PYTHON || !fs.existsSync(NEW_PYTHON)) return false;
+    // real folders only (a link to somewhere else is left alone); and not a venv made from a Python
+    // outside LOCAL (setup.ps1 on a development PC: pyvenv.cfg "home" points elsewhere), as install.ps1
+    const mine = (dir) => {
+      try {
+        const st = fs.lstatSync(dir);
+        if (!st.isDirectory() || st.isSymbolicLink()) return false;
+        if (path.basename(dir) !== 'venv') return true;
+        const cfg = fs.readFileSync(path.join(dir, 'pyvenv.cfg'), 'utf8');
+        const home = (/^\s*home\s*=\s*(.+?)\s*$/m.exec(cfg) || [])[1] || '';
+        return !home || home.toLowerCase().startsWith(LOCAL.toLowerCase() + path.sep);
+      } catch (e) { return e.code === 'ENOENT' ? fs.existsSync(dir) && path.basename(dir) === 'venv' : false; }
+    };
+    const old = ['venv', 'python'].map((name) => path.join(LOCAL, name)).filter(mine);
+    if (!old.length) return false;
+    const read = (name) => { try { return JSON.parse(fs.readFileSync(path.join(updatesDir, name), 'utf8')); } catch { return null; } };
+    if (updatesDir) {
+      if (fs.existsSync(path.join(updatesDir, 'pending.json'))) return false;
+      const phase = read('phase.json');
+      if (phase && phase.phase !== 'done') return false;
+      const result = read('result.json');
+      if (result && result.outcome !== 'ok') return false;
+    }
+    for (const dir of old) {
+      fs.rm(dir, { recursive: true, force: true, maxRetries: 2 }, (err) => {
+        if (log) log('old-runtime', { folder: path.basename(dir), removed: err ? 0 : 1 });
+      });
+    }
+    return true;
+  } catch { return false; }
 }
 
 class Backend extends EventEmitter {
@@ -56,11 +102,29 @@ class Backend extends EventEmitter {
       if (!python) return reject(new Error('처리 엔진이 아직 설치되지 않았어요. 설치.bat을 다시 실행해 주세요. (개발 폴더에서는 setup.ps1)'));
       if (!fs.existsSync(worker)) return reject(new Error('backend/worker.py를 찾을 수 없어요.'));
       this.log('spawn the worker');
-      const proc = spawn(python, ['-X', 'utf8', '-u', worker], {
-        cwd: path.join(ROOT, 'backend'),
-        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
-        windowsHide: true,
-      });
+      // The file is there but Windows would not start it: an application control policy (os error
+      // 4551 or 1260 reaches Node as UNKNOWN) or a security program (EPERM, EACCES). Node throws
+      // most of these from spawn() itself; only a few (EACCES, ENOENT, ...) come as an 'error' event.
+      const spawnFailure = (e) => {
+        this.log(`worker spawn error ${e.code || ''} ${e.errno || ''}`);
+        if (['UNKNOWN', 'EACCES', 'EPERM'].includes(e.code)) {
+          return new Error('이 PC의 보안 정책이 처리 엔진(python.exe)을 막은 것 같아요. 전산 담당 선생님께 문의해 주세요. (읽어보세요.txt의 "보안 프로그램이 막는 PC")');
+        }
+        return new Error(`처리 엔진을 시작하지 못했어요: ${e.message}`);
+      };
+      // -s: never the per-user site-packages (%APPDATA%\Python\...), so that what a teacher installed
+      // with "pip install --user" cannot reach the worker (python313._pth shuts out PYTHONPATH and
+      // other Pythons, but not this)
+      let proc;
+      try {
+        proc = spawn(python, ['-s', '-X', 'utf8', '-u', worker], {
+          cwd: path.join(ROOT, 'backend'),
+          env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
+          windowsHide: true,
+        });
+      } catch (e) {
+        return reject(spawnFailure(e));
+      }
       this.proc = proc;
       let settled = false;
       const fail = (err) => {
@@ -71,7 +135,7 @@ class Backend extends EventEmitter {
         this.proc = null;
         this.ready = null;
       };
-      proc.on('error', (e) => fail(new Error(`처리 엔진을 시작하지 못했어요: ${e.message}`)));
+      proc.on('error', (e) => fail(spawnFailure(e)));
       proc.on('exit', (code) => {
         this.log(`worker exit ${code}`);
         if (!this.stopping) fail(new Error('처리 엔진이 멈췄어요. 다시 시도해 주세요.'));
@@ -569,4 +633,4 @@ function createBackend(opts) {
   return process.env.MDBF_MOCK === '1' ? new MockBackend() : new Backend(opts);
 }
 
-module.exports = { createBackend, LOCAL };
+module.exports = { createBackend, LOCAL, findPython, removeOldRuntime };
