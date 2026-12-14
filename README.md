@@ -4,9 +4,11 @@
 
 ## 내려받기
 
-- **설치 파일 (보통 PC)**: [최신 버전 받으러 가기](https://github.com/nalssam/MDBFdd/releases/latest) → `mdbf-ttukttak-0.3.2.zip`
-- **인터넷 없이 설치하는 파일 (업무망·인터넷이 막힌 PC)**: [mdbf-ttukttak-0.3.2-offline.zip 바로 받기](https://github.com/nalssam/MDBFdd/releases/latest/download/mdbf-ttukttak-0.3.2-offline.zip) (약 790MB). 인터넷이 되는 PC에서 받아 USB로 옮긴 뒤, 압축을 풀고 `설치.bat`을 실행합니다.
+- **설치 파일**: [최신 버전 받으러 가기](https://github.com/nalssam/MDBFdd/releases/latest) → 아래쪽 Assets에서 `mdbf-ttukttak-<버전>.zip`
+- **인터넷 없이 설치하는 파일 (업무망·인터넷이 막힌 PC)**: 0.3.2부터 같은 화면의 Assets에 `mdbf-ttukttak-<버전>-offline.zip`(약 790MB)이 함께 올라갑니다. 인터넷이 되는 PC에서 받아 USB로 옮긴 뒤, 압축을 풀고 `설치.bat`을 실행합니다.
 - 설치 방법과 사용법 영상: https://youtu.be/r8qUW4KvRb0
+
+**"스마트 앱 컨트롤이 안전하지 않을 수 있는 파일을 차단했습니다"가 뜰 때**: 인터넷에서 받은 압축 파일에는 윈도우가 "인터넷에서 온 파일" 표시를 붙이고, 그 표시가 붙은 `설치.bat`을 막습니다. 압축을 풀기 **전에** 받은 zip 파일을 마우스 오른쪽 단추 → [속성] → 아래쪽 **[차단 해제]** 에 체크 → [확인]을 한 다음, 압축을 다시 풀고 `설치.bat`을 실행해 보세요. 그래도 막히는 PC가 있을 수 있습니다(프로그램 파일에 전자서명이 없기 때문입니다).
 
 **0.3.0에서 달라진 것**
 
